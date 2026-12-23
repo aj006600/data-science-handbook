@@ -40,7 +40,7 @@ flowchart LR
 | **資料量多** | **理想情況**：保留架構和預訓練權重，整個模型 fine-tune | 資料夠多，可以考慮從頭訓練。但通常 **用預訓練權重當初始值再全部 fine-tune**，收斂還是比較快 |
 
 > [!NOTE]
-> 舊筆記寫「資料量大、相似度低 → 從頭訓練」。這是傳統建議，實務上用預訓練權重初始化幾乎都不會比較差，收斂也更快。只有領域差異極大（例如醫學影像 vs. ImageNet）而且資料極多時，從頭訓練才可能值得。
+> 「資料量大、相似度低 → 從頭訓練」是傳統建議。實務上用預訓練權重初始化幾乎都不會比較差，收斂也更快。只有領域差異極大（例如醫學影像 vs. ImageNet）而且資料極多時，從頭訓練才可能值得。
 
 ### 怎麼讓 fine-tune 循序漸進
 
@@ -58,7 +58,7 @@ flowchart LR
 1. **換掉最後一層**：把原本的分類層（例如 ImageNet 的 1000 類 softmax）換成符合新任務類別數的新層。
 2. **用較小的 learning rate**：例如原本的 1/10，避免一開始就破壞預訓練權重。
 3. **Discriminative learning rate**：特徵抽取的部分（靠近輸入）用小 learning rate，分類頭用大 learning rate。PyTorch 可以用 optimizer 的 **param groups** 設定。
-4. **固定參數**：設 `requires_grad = False`（不算梯度、不更新），並且 **只把要訓練的參數交給 optimizer**。舊筆記提到的「把 learning rate 設成 0」也能讓參數不更新，但梯度還是會被計算，浪費運算和記憶體。
+4. **固定參數**：設 `requires_grad = False`（不算梯度、不更新），並且 **只把要訓練的參數交給 optimizer**。「把 learning rate 設成 0」也能讓參數不更新，但梯度還是會被計算，浪費運算和記憶體。
 5. **凍結層裡的 BatchNorm**：`model.train()` 時，BN 的 running mean / var **還是會被更新**（就算 `requires_grad=False`）。資料量小時，建議讓凍結部分的 BN 保持 `eval()`。
 6. **Gradual unfreezing**（ULMFiT）：從最後一層開始，逐步往前解凍。
 7. **前處理要和預訓練一致**：輸入大小（例如 Inception v3 是 299×299）、正規化用的 mean / std。
@@ -114,7 +114,7 @@ model = inception_v3(weights=Inception_V3_Weights.IMAGENET1K_V1)
 ```
 
 > [!WARNING]
-> 舊筆記用的 `models.inception_v3(pretrained=True)`，從 torchvision 0.13 起已經 **deprecated**，要改用 `weights=` 參數（multi-weight API）。
+> 網路上常見的 `models.inception_v3(pretrained=True)` 寫法，從 torchvision 0.13 起已經 **deprecated**，要改用 `weights=` 參數（multi-weight API）。
 
 **timm（PyTorch Image Models）**：模型和權重的選擇最多，包含不同資料集（例如 ImageNet-21k）訓練的版本。
 
@@ -133,7 +133,7 @@ model = AutoModel.from_pretrained("your-model-name")
 ```
 
 > [!NOTE]
-> 舊筆記寫「TensorFlow 和 PyTorch 都只提供 ImageNet 訓練的權重」。分類模型確實以 ImageNet-1K 為主，但 torchvision 也有物件偵測 / 分割（COCO）、影片（Kinetics）的權重。要用特定資料集訓練的權重，可以找 timm 或 Hugging Face，並且看清楚 model card 寫的訓練資料。
+> 框架提供的預訓練權重不只有 ImageNet。分類模型確實以 ImageNet-1K 為主，但 torchvision 也有物件偵測 / 分割（COCO）、影片（Kinetics）的權重。要用特定資料集訓練的權重，可以找 timm 或 Hugging Face，並且看清楚 model card 寫的訓練資料。
 
 ---
 

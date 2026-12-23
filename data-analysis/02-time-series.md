@@ -41,7 +41,7 @@
 - **單點異常值**（point anomaly）是另一回事：可以用 STL 殘差的 z-score、IQR、isolation forest 找。
 
 > [!NOTE]
-> 舊筆記把這節叫「異常值檢定：RSS、Chow-Test」。RSS 和 Chow test 處理的是 **結構性變動**，和單點的 **異常值** 是兩個不同的問題。
+> RSS 和 Chow test 處理的是 **結構性變動**，和單點的 **異常值** 是兩個不同的問題，不要把它們當成異常值檢定。
 
 > 參考：[結構性變動與異常值檢驗](https://medium.com/r-%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E7%B3%BB%E5%88%97/r%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E6%97%A5%E8%A8%98-16-%E7%B5%90%E6%A7%8B%E6%80%A7%E8%AE%8A%E5%8B%95%E8%88%87%E7%95%B0%E5%B8%B8%E5%80%BC%E6%AA%A2%E9%A9%97-15b0c45d3cae)
 
@@ -55,7 +55,7 @@
 > - 檢定前序列要先平穩；
 > - 結果對 lag 數的選擇很敏感。
 >
-> 舊筆記寫「代表 x 對 y 具有因果關係」，面試時要講清楚這個限制。
+> 面試時不能說「x 對 y 有因果關係」，要講清楚這個限制。
 
 > 參考：[Granger causality test](https://www.cnblogs.com/anai/p/13083048.html)
 
@@ -112,8 +112,6 @@
 > **用錯方法會出問題**：
 > - 對 TS 序列做差分 → 過度差分（over-differencing），會引入多餘的 MA 結構；
 > - 對 DS 序列只扣掉趨勢線 → 還是不平穩。
->
-> 舊筆記這裡的「ADF 單根檢定：若……」沒有寫完，上面已補上。
 
 > 參考：[處理趨勢問題](https://medium.com/r-%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E7%B3%BB%E5%88%97/r%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E6%97%A5%E8%A8%98-13-%E8%99%95%E7%90%86%E8%B6%A8%E5%8B%A2%E5%95%8F%E9%A1%8C-8eba9bd3df0d)
 
@@ -139,7 +137,7 @@
 | ARMA( $p, q$ ) | 拖尾 | 拖尾 → 用 AIC / BIC 搜尋（例如 auto_arima） |
 
 > [!WARNING]
-> 舊筆記寫「決定差分階數：ACF、PACF」。**差分階數 $d$ 是看單根檢定**；ACF / PACF 是在序列平穩 **之後**，用來決定 $p$ 和 $q$ 。
+> 常見誤解是用 ACF / PACF 決定差分階數。**差分階數 $d$ 是看單根檢定**；ACF / PACF 是在序列平穩 **之後**，用來決定 $p$ 和 $q$ 。
 
 > 參考：[ACF、PACF、滯後圖](https://www.cnblogs.com/anai/p/13068117.html)、[時間序列資料轉換方法](https://ithelp.ithome.com.tw/articles/10266240)、[資料的時間序列性質檢驗](https://medium.com/r-%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E7%B3%BB%E5%88%97/r%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E7%B3%BB%E5%88%97-5-%E8%B3%87%E6%96%99%E7%9A%84%E6%99%82%E9%96%93%E5%BA%8F%E5%88%97%E6%80%A7%E8%B3%AA%E6%AA%A2%E9%A9%97-ebd367421122)、[時間序列分解](https://www.cnblogs.com/anai/p/13032087.html)
 
@@ -170,7 +168,7 @@
    - direct：每個 horizon 各訓練一個模型；
    - multi-output：一個模型同時輸出所有 horizon。
 3. **Baseline**：
-   - naive：直接用最後一個值（舊筆記說的 copyer）；
+   - naive：直接用最後一個值；
    - seasonal naive：用上一個週期同一時間點的值；
    - 平均值（Zero-Rule）。
    
@@ -201,9 +199,8 @@
 | **Foundation models** | TimesFM、Chronos、Moirai 等，用大量序列預訓練 | Zero-shot 預測 |
 
 > [!WARNING]
-> **舊筆記的錯誤**
-> - 「ARMA：拿 AR 的預測減去 MA 得出的殘差再來預測」：不對。ARMA 是 **把 AR 項（過去的值）和 MA 項（過去的誤差）加在一起**。
-> - 「Holt's winter」應為 **Holt-Winters**（三次指數平滑）。
+> **常見誤解**
+> - 「ARMA 是拿 AR 的預測減去 MA 得出的殘差再來預測」：不對。ARMA 是 **把 AR 項（過去的值）和 MA 項（過去的誤差）加在一起**。
 
 > 參考：
 > - [AR Model](https://medium.com/r-%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E7%B3%BB%E5%88%97/r%E8%AA%9E%E8%A8%80%E8%87%AA%E5%AD%B8%E7%B3%BB%E5%88%97-11-%E8%87%AA%E6%88%91%E8%BF%B4%E6%AD%B8%E6%A8%A1%E5%9E%8B-ar-model-autoregressive-model-a9c85e2a4b50)
@@ -265,7 +262,7 @@
 | 因果影響評估 | `CausalImpact` |
 | 快速建模 | `Prophet`、`PyCaret` |
 
-> 舊筆記推薦的 `PyFlux` 已經多年沒有維護，不建議再用。
+> 舊教學常用的 `PyFlux` 已經多年沒有維護，不建議再用。
 
 > 參考：
 > - [用 Python 做 ARIMA 時間序列預測系列](https://www.cnblogs.com/anai/p/13031364.html)

@@ -58,10 +58,9 @@ $W_{out}$ 同理， $`\text{shape}_{out} = (H_{out}, W_{out}, C_{out})`$ 。
   - 接 MaxPool 3×3、stride 2、padding 1 → $\lfloor (112+2-3)/2 \rfloor + 1 = 56$ → **56×56×64**。
 
 > [!WARNING]
-> **舊筆記的錯誤**
-> - 把 kernel size 寫成「又稱 pooling size」：兩者是不同層的參數。
-> - 輸出 shape 寫成 $(H_{out}, W_{out}, F)$ ：最後一維應該是 filter 數 $C_{out}$ 。
-> - 「有餘數就無條件退位」：應該是 **無條件捨去（floor）**。
+> **常見誤解**
+> - kernel size 不是「pooling size」：兩者是不同層的參數。
+> - 有餘數時是 **無條件捨去（floor）**，不是進位。
 
 ### Transformer Encoder
 
@@ -89,7 +88,7 @@ $W_{out}$ 同理， $`\text{shape}_{out} = (H_{out}, W_{out}, C_{out})`$ 。
 | 9 | 輸出投影 $W_O$ | $(B, n, d)$ |
 
 > [!WARNING]
-> 舊筆記把步驟 3、4 的順序寫反了：先 reshape 成 $(B, n, h, d_k)$ ，**再** transpose 成 $(B, h, n, d_k)$ 。
+> 步驟 3、4 的順序不能反：先 reshape 成 $(B, n, h, d_k)$ ，**再** transpose 成 $(B, h, n, d_k)$ 。
 
 #### Feed-Forward Network
 
@@ -152,7 +151,7 @@ $(B, n, d)$ → Linear( $d \to d_{ff}$ ) → $(B, n, d_{ff})$ → 激活函數 �
 
 ## 延伸：其他推導題
 
-舊筆記在這裡列了幾個還沒寫的推導題，已經整理到各自的主題：
+其他常考的推導題放在各自的主題：
 
 - Gradient Descent 計算 → [訓練基礎 §2](01-training-fundamentals.md#計算範例learning-rate-的影響)
 - Back Propagation 計算 → [訓練基礎 §3](01-training-fundamentals.md#計算範例單一神經元)

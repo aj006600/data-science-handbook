@@ -112,7 +112,7 @@ flowchart LR
 - **缺點**：meta-model 只看得到 holdout 那一小份資料，容易 overfit 到 holdout set。
 
 > [!WARNING]
-> 舊筆記寫「Blending 是 Stacking 的簡化、進化版」。Blending 是 **簡化版**（用 holdout 取代 K-fold），不是進化版。
+> Blending 是 Stacking 的 **簡化版**（用 holdout 取代 K-fold），不是進化版。
 
 > 參考：[Blending 混合法](https://blog.csdn.net/weixin_46803857/article/details/128706208)
 
@@ -151,7 +151,7 @@ flowchart LR
 
 #### 3. AdaBoost
 
-AdaBoost 是 **最經典的 Boosting 演算法**（等價於最小化 exponential loss）。舊筆記說它是「Boosting 的改進型」，不太精確。
+AdaBoost 是 **最經典的 Boosting 演算法**（等價於最小化 exponential loss）。
 
 每一輪 $t$ ：
 
@@ -220,7 +220,7 @@ flowchart LR
 - **特徵重要性**：impurity-based importance 會偏好高基數（取值很多）的特徵，permutation importance 比較可靠。
 
 > [!WARNING]
-> 舊筆記寫「需要關心的參數主要只有 `n_estimators`」。`max_features` 和樹的深度相關參數同樣重要。
+> 要調的參數不只 `n_estimators`，`max_features` 和樹的深度相關參數同樣重要。
 
 > 參考：[隨機森林 (Random Forest)](https://medium.com/chung-yi/ml%E5%85%A5%E9%96%80-%E5%8D%81%E4%B8%83-%E9%9A%A8%E6%A9%9F%E6%A3%AE%E6%9E%97-random-forest-6afc24871857)、[分類演算法之隨機森林](https://blog.csdn.net/ex_6450/article/details/126150219)、[隨機森林詳解](https://blog.csdn.net/weixin_41907245/article/details/120037954)
 
@@ -231,7 +231,7 @@ flowchart LR
 - **控制 overfitting**：`n_estimators`、`learning_rate`、`max_depth`、`subsample`、early stopping。
 
 > [!WARNING]
-> 舊筆記寫「直到所有人的殘差都變成 0」。訓練資料的殘差全部變 0 就是 **overfitting**。實務上要用驗證集做 early stopping。
+> 不是訓練到「所有人的殘差都變成 0」：訓練資料的殘差全部變 0 就是 **overfitting**。實務上要用驗證集做 early stopping。
 
 > 參考：[Gradient boost 與 AdaBoost 簡單區別](https://blog.csdn.net/LIYUAN123ZHOUHUI/article/details/66968406)、[Gradient Boosting (1)](https://medium.com/@gary1346aa/%E6%A9%9F%E6%A2%B0%E5%AD%B8%E7%BF%92-gradient-boosting-1-272e8d7b17e1)
 
@@ -266,9 +266,9 @@ $\gamma$ 是「多一片葉子」的懲罰：Gain 小於 0 就不切，等於內
 | Hist | 先把特徵值分箱成直方圖，只在箱子邊界試切（和 LightGBM 類似） | 最快、最省記憶體 |
 
 > [!NOTE]
-> **舊筆記「沒有很懂」的部分**：Approximate algorithm 的意思是「不必試每一個值，只試幾個代表性切點」。為什麼用 $h_i$ 當分位數的權重？因為目標函數可以改寫成以 $h_i$ 為權重的加權平方誤差， $h_i$ 越大的樣本對 loss 的影響越大，所以切點應該依 $h_i$ 的分佈來決定，而不是依樣本數。
+> **Approximate algorithm**：不必試每一個值，只試幾個代表性切點。為什麼用 $h_i$ 當分位數的權重？因為目標函數可以改寫成以 $h_i$ 為權重的加權平方誤差， $h_i$ 越大的樣本對 loss 的影響越大，所以切點應該依 $h_i$ 的分佈來決定，而不是依樣本數。
 >
-> 另外，**「Greedy」的意思是「每次只選當下最好的切分」**（局部最佳）。舊筆記說它是「暴力搜尋」並不精確：exact greedy 確實會窮舉所有候選切點，但 greedy 指的是逐層做局部最佳決策這件事。
+> 另外，**「Greedy」的意思是「每次只選當下最好的切分」**（局部最佳）。它常被說成「暴力搜尋」，但這不精確：exact greedy 確實會窮舉所有候選切點，但 greedy 指的是逐層做局部最佳決策這件事。
 
 **其他特點**：
 - sparsity-aware：缺失值會自動學一個預設走向；
@@ -288,7 +288,7 @@ GBDT 的高效實作，速度快、記憶體用量低：
 - 原生支援類別特徵。
 
 > [!WARNING]
-> 舊筆記寫 GOSS「省略掉梯度較小的資料點」。小梯度的樣本是 **抽樣保留一部分並放大權重**，不是全部丟掉，否則資料分佈會被扭曲。
+> GOSS 不是把梯度小的資料點全部丟掉：小梯度的樣本是 **抽樣保留一部分並放大權重**，否則資料分佈會被扭曲。
 
 > 參考：[LightGBM 介紹與原理](https://chwang12341.medium.com/machine-learning-%E7%B5%A6%E8%87%AA%E5%B7%B1%E7%9A%84%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%AD%86%E8%A8%98-kaggle%E7%AB%B6%E8%B3%BD%E5%BF%85%E5%82%99-86305848a0c4)、[LightGBM 實作演練](https://chwang12341.medium.com/machine-learning-%E7%B5%A6%E8%87%AA%E5%B7%B1%E7%9A%84%E6%A9%9F%E5%99%A8%E5%AD%B8%E7%BF%92%E7%AD%86%E8%A8%98-kaggle%E7%AB%B6%E8%B3%BD%E5%BF%85%E5%82%99-f295aaf8368c)、[輕量化的梯度提升機 - LightGBM](https://ithelp.ithome.com.tw/articles/10274577)
 

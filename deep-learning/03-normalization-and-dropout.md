@@ -1,7 +1,5 @@
 # Normalization 與 Dropout
 
-> 舊筆記標題是「Machine Learning 基本知識」，但內容屬於深度學習，所以歸到這裡。
-
 ## 一、Normalization
 
 ### 1. 公式（BN、LN 都一樣，差別在統計量在哪個維度上算）

@@ -1,7 +1,5 @@
 # 預訓練模型與經典架構
 
-> 合併舊筆記「Deep Learning 基本知識 IV - 預訓練模型/架構」和「Deep Learning 預訓練模型」。
-
 ## 一、CNN 經典架構演進
 
 ```mermaid
@@ -62,11 +60,9 @@ flowchart TB
 ```
 
 > [!WARNING]
-> **舊筆記的錯誤**
-> - 「恆等映射就算網路再深，也不會比權重全部都是 1 還差」：說法不正確。正確的論點是「深層網路至少能學成恆等映射，所以不該比淺層網路差」。
-> - 「訓練的目標是讓 $F(x)$ 變成 0」： $F(x)$ 不是被強迫變成 0，而是當恆等映射是最佳解時， $F(x)$ **很容易** 學到 0。
-> - 「原作者本來想如 Bottleneck 般（AE）訓練出 $H(X)=X$」：Bottleneck 指的是上圖 1×1 → 3×3 → 1×1 的 block 設計，跟 autoencoder 無關。
-> - 「因為層數變多會突顯誤差的變化」：沒有根據，應以上面的 degradation 說明為準。
+> **常見誤解**
+> - 殘差學習不是「強迫 $F(x)$ 變成 0」，而是當恆等映射是最佳解時， $F(x)$ **很容易** 學到 0。
+> - Bottleneck 指的是上圖 1×1 → 3×3 → 1×1 的 block 設計，跟 autoencoder 無關。
 
 > 參考：[直觀理解 ResNet：簡介、觀念及實作](https://medium.com/@rossleecooloh/%E7%9B%B4%E8%A7%80%E7%90%86%E8%A7%A3resnet-%E7%B0%A1%E4%BB%8B-%E8%A7%80%E5%BF%B5%E5%8F%8A%E5%AF%A6%E4%BD%9C-python-keras-8d1e2e057de2)、[CNN 經典模型：GoogLeNet、ResNet、DenseNet with PyTorch code](https://medium.com/ching-i/%E5%8D%B7%E7%A9%8D%E7%A5%9E%E7%B6%93%E7%B6%B2%E7%B5%A1-cnn-%E7%B6%93%E5%85%B8%E6%A8%A1%E5%9E%8B-googlelenet-resnet-densenet-with-pytorch-code-1688015808d9)
 
@@ -99,7 +95,7 @@ d = \alpha^\phi,\quad w = \beta^\phi,\quad r = \gamma^\phi,
 所以 $\phi$ 每加 1，FLOPs 約變成 2 倍。論文的結果是 $\alpha=1.2$ 、 $\beta=1.1$ 、 $\gamma=1.15$ ， $\phi$ 從小到大就得到 B1 – B7。
 
 > [!WARNING]
-> 舊筆記寫「用 NAS 找出最好的擴展係數」。實際上是兩步：
+> 擴展係數不是直接用 NAS 找的，而是分兩步：
 > 1. 用 **NAS**（類似 MnasNet，同時考慮準確率和 FLOPs）找出 **基礎網路 B0**，由 MobileNetV2 的 MBConv 加上 SE 組成；
 > 2. 在 B0 上用小規模的 **grid search** 找出 $\alpha$ 、 $\beta$ 、 $\gamma$ 。
 
@@ -173,7 +169,7 @@ flowchart LR
 | DeepLab | 2015– | 語意分割 | 空洞卷積（atrous conv）+ ASPP 抓多尺度資訊 |
 
 > [!NOTE]
-> 舊筆記把 **DeepDream** 列在「CV 常用預訓練模型」裡。DeepDream 不是模型，而是一種 **視覺化技術**：對一個預訓練好的 CNN（例如 Inception），用梯度上升修改 **輸入影像** 來放大某些神經元的激活，產生迷幻風格的圖片。
+> **DeepDream** 不是預訓練模型，而是一種 **視覺化技術**：對一個預訓練好的 CNN（例如 Inception），用梯度上升修改 **輸入影像** 來放大某些神經元的激活，產生迷幻風格的圖片。
 
 ---
 

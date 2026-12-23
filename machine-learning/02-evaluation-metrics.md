@@ -35,7 +35,7 @@ J = TPR - FPR = \text{Sensitivity} + \text{Specificity} - 1
 讓 $J$ 最大的閾值，就是 ROC 曲線上離對角線（垂直距離）最遠的點。
 
 > [!WARNING]
-> 舊筆記寫 Youden's J 的用途是「讓 ACC 趨近 AUC」，這是錯的。它的定義就是上式：找出讓 Sensitivity + Specificity 最大的閾值。
+> Youden's J 的用途不是「讓 ACC 趨近 AUC」。它的定義就是上式：找出讓 Sensitivity + Specificity 最大的閾值。
 >
 > 另外，Youden's J 隱含了「FP 和 FN 的成本一樣」的假設。實務上兩者成本不同時（例如詐欺偵測），應該依 **業務成本** 選閾值。
 

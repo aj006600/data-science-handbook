@@ -16,11 +16,11 @@
 | Softmax | $\frac{e^{z_i}}{\sum_j e^{z_j}}$ | (0, 1)，總和為 1 | 輸出一個機率分佈 | 只適合類別互斥的情況 | **多分類** 的輸出層 |
 
 > [!WARNING]
-> **舊筆記的錯誤**
+> **常見誤解**
 > - **ReLU**：
 >   - 「 $x \le 0$ 時學習速度變慢」→ 實際上梯度是 **0**，神經元 **完全不更新**；
 >   - 「不會梯度爆炸」→ ReLU 只是本身的導數不會讓梯度變小，**權重太大時一樣會爆炸**。
-> - **Softmax**：舊筆記寫的「負數梯度為 0、零點不可微、X 很大時梯度爆炸」其實是把 ReLU 的特性混了進來。正確的是：
+> - **Softmax**：「負數梯度為 0、零點不可微、X 很大時梯度爆炸」其實是把 ReLU 的特性混了進來。正確的是：
 >   - softmax **處處平滑可微**；
 >   - $z$ 很大時的問題是 $e^{z}$ **數值溢位（overflow）**，不是梯度爆炸。解法是先減掉最大值： $\text{softmax}(z) = \text{softmax}(z - \max z)$ ；
 >   - 某個 logit 特別大時 softmax 會飽和，梯度反而變小。
@@ -126,7 +126,7 @@ m \leftarrow \beta_1 m + (1-\beta_1) g,\qquad v \leftarrow \beta_2 v + (1-\beta_
 - AdamW 把 weight decay **直接作用在權重上**（ $\theta \leftarrow \theta - \eta\lambda\theta$ ），和梯度更新分開，是目前訓練 Transformer / LLM 的預設選擇。
 
 > [!WARNING]
-> 舊筆記寫 Adam「理論上是最常用且最好用的」。Adam **收斂快、對超參數不敏感，是很好的預設選擇**，但不保證最好：在一些 CV 任務（例如經典的 ResNet + ImageNet），**SGD + Momentum 的泛化表現常常更好**。
+> Adam 不是「最好用」的 optimizer。它 **收斂快、對超參數不敏感，是很好的預設選擇**，但不保證最好：在一些 CV 任務（例如經典的 ResNet + ImageNet），**SGD + Momentum 的泛化表現常常更好**。
 
 ### 7. Learning Rate Schedule
 
