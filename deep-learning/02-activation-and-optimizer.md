@@ -11,8 +11,8 @@
 | ReLU | $\max(0, x)$ | [0, ∞) | $x \gt 0$ 時導數為 1，緩解梯度消失；計算快；輸出稀疏 | $x \lt 0$ 時梯度為 0 → **dying ReLU**；不以 0 為中心 | CNN、MLP 的隱藏層（預設） |
 | Leaky ReLU / PReLU | $x \gt 0$ 時為 $x$ ，否則 $\alpha x$ | (−∞, ∞) | 負區間仍有梯度，解決 dying ReLU | 多一個超參數（PReLU 的 $\alpha$ 是學出來的） | ReLU 的替代方案 |
 | ELU | $x \gt 0$ 時為 $x$ ，否則 $\alpha(e^x-1)$ | (−α, ∞) | 輸出平均更接近 0，負區間平滑 | 要算指數，比較慢 | |
-| GELU | $x\,\Phi(x)$ | ≈(−0.17, ∞) | 平滑的 ReLU，實務表現好 | 計算稍貴 | **Transformer**（BERT、GPT） |
-| Swish / SiLU | $x\,\sigma(x)$ | ≈(−0.28, ∞) | 平滑、非單調 | 計算稍貴 | EfficientNet；SwiGLU 用在 LLaMA 等 LLM |
+| GELU | $`x\,\Phi(x)`$ | ≈(−0.17, ∞) | 平滑的 ReLU，實務表現好 | 計算稍貴 | **Transformer**（BERT、GPT） |
+| Swish / SiLU | $`x\,\sigma(x)`$ | ≈(−0.28, ∞) | 平滑、非單調 | 計算稍貴 | EfficientNet；SwiGLU 用在 LLaMA 等 LLM |
 | Softmax | $\frac{e^{z_i}}{\sum_j e^{z_j}}$ | (0, 1)，總和為 1 | 輸出一個機率分佈 | 只適合類別互斥的情況 | **多分類** 的輸出層 |
 
 > [!WARNING]
@@ -71,7 +71,7 @@ flowchart LR
 | SGD（Stochastic GD） | 隨機 1 筆 | 很快但雜訊大；雜訊有時反而能幫忙跳出局部最小值 |
 | Mini-batch GD | 一小批（例如 32–512 筆） | 折衷，**實務上都用這個**。框架裡的 `SGD` 其實就是 mini-batch |
 
-更新公式： $\theta \leftarrow \theta - \eta\, g$ 。
+更新公式： $`\theta \leftarrow \theta - \eta\, g`$ 。
 
 - 對 learning rate 敏感：太小收斂慢，太大會越過最佳值。
 - 在狹長的山谷裡會來回震盪。

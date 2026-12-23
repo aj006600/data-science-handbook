@@ -78,7 +78,7 @@ $W_{out}$ 同理， $`\text{shape}_{out} = (H_{out}, W_{out}, C_{out})`$ 。
 | 步驟 | 運算 | Shape |
 |---|---|---|
 | 1 | 輸入 $X$ | $(B, n, d)$ |
-| 2 | $Q = XW_Q,\ K = XW_K,\ V = XW_V$ （ $W$ 都是 $d \times d$ ） | $(B, n, d)$ |
+| 2 | $`Q = XW_Q,\ K = XW_K,\ V = XW_V`$ （ $W$ 都是 $d \times d$ ） | $(B, n, d)$ |
 | 3 | reshape，拆成 $h$ 個 head | $(B, n, h, d_k)$ |
 | 4 | transpose，把 head 移到前面 | $(B, h, n, d_k)$ |
 | 5 | $\text{scores} = QK^\top / \sqrt{d_k}$ | $(B, h, n, n)$ |
@@ -106,9 +106,9 @@ $(B, n, d)$ → Linear( $d \to d_{ff}$ ) → $(B, n, d_{ff})$ → 激活函數 �
 | Conv2D | $(k_h k_w C_{in} + 1) \cdot C_{out}$ | 和輸入影像大小 **無關** |
 | Depthwise separable conv | $k_h k_w C_{in} + C_{in} C_{out}$ （不含 bias） | MobileNet 用它省參數 |
 | SimpleRNN | $U(F + U) + U$ | |
-| LSTM（Keras） | $4\,[U(F+U) + U]$ | 4 組 = 3 個 gate + 1 個 candidate |
-| LSTM（PyTorch） | $4\,[UF + U^2 + 2U]$ | PyTorch 有 `bias_ih`、`bias_hh` 兩組 bias |
-| GRU | $3\,[U(F+U) + U]$ | Keras 預設 `reset_after=True`、PyTorch 都是兩組 bias： $3\,[U(F+U) + 2U]$ |
+| LSTM（Keras） | $`4\,[U(F+U) + U]`$ | 4 組 = 3 個 gate + 1 個 candidate |
+| LSTM（PyTorch） | $`4\,[UF + U^2 + 2U]`$ | PyTorch 有 `bias_ih`、`bias_hh` 兩組 bias |
+| GRU | $`3\,[U(F+U) + U]`$ | Keras 預設 `reset_after=True`、PyTorch 都是兩組 bias： $`3\,[U(F+U) + 2U]`$ |
 | BatchNorm | $4C$ （可訓練的只有 $2C$ ） | $\gamma, \beta$ 可訓練；running mean / var 不可訓練 |
 | LayerNorm | $2d$ | $\gamma, \beta$ |
 | Embedding | $V \cdot d$ | $V$ 是詞彙表大小 |
@@ -134,9 +134,9 @@ $(B, n, d)$ → Linear( $d \to d_{ff}$ ) → $(B, n, d_{ff})$ → 激活函數 �
 | 子層 | 參數量 |
 |---|---|
 | Multi-head attention（ $W_Q, W_K, W_V, W_O$ ，含 bias） | $4(d^2 + d)$ |
-| FFN（兩層 Linear） | $2\,d\,d_{ff} + d_{ff} + d$ |
+| FFN（兩層 Linear） | $`2\,d\,d_{ff} + d_{ff} + d`$ |
 | 2 個 LayerNorm | $4d$ |
-| **合計** | $4d^2 + 2\,d\,d_{ff} + 9d + d_{ff}$ |
+| **合計** | $`4d^2 + 2\,d\,d_{ff} + 9d + d_{ff}`$ |
 
 **例：BERT-base**（ $d=768$ 、 $d_{ff}=3072$ 、12 層、詞彙表 30,522）：
 - 每層 7,087,872 個參數，12 層共 85,054,464；

@@ -122,7 +122,7 @@ flowchart LR
 
 - 用 **bootstrap**（抽出放回）抽 $B$ 組、每組 $n$ 筆的樣本，平行訓練 $B$ 個模型。分類用多數決，迴歸取平均。
 - **主要效果是降低 variance**，最適合本身高變異的模型（例如沒剪枝的深樹）。
-- 每份 bootstrap 樣本大約有 $(1-1/n)^n \to 1/e \approx 36.8\%$ 的資料沒被抽到。這些 **OOB（out-of-bag）樣本** 可以直接拿來當驗證集。
+- 每份 bootstrap 樣本大約有 $`(1-1/n)^n \to 1/e \approx 36.8\%`$ 的資料沒被抽到。這些 **OOB（out-of-bag）樣本** 可以直接拿來當驗證集。
 
 ```mermaid
 flowchart LR
@@ -283,7 +283,7 @@ GBDT 的高效實作，速度快、記憶體用量低：
 
 - **Histogram-based**：特徵先分箱，只在箱子邊界找切點。兄弟節點的直方圖可以用「父節點 − 另一個子節點」直接算出來，省一半計算。
 - **Leaf-wise（best-first）成長**：每次挑「分裂增益最大」的葉子去切。XGBoost 預設是 level-wise，一層一層切。葉子數相同時 leaf-wise 的 loss 更低，但小資料容易 overfit，要用 `num_leaves`、`max_depth`、`min_data_in_leaf` 限制。
-- **GOSS（Gradient-based One-Side Sampling）**：梯度大的樣本（還沒學好）資訊量大。保留梯度最大的前 $a\%$ ，再從剩下的樣本隨機抽 $b\%$ ，抽到的小梯度樣本權重乘上 $\frac{1-a}{b}$ ，讓資料分佈的估計維持不偏。
+- **GOSS（Gradient-based One-Side Sampling）**：梯度大的樣本（還沒學好）資訊量大。保留梯度最大的前 $`a\%`$ ，再從剩下的樣本隨機抽 $`b\%`$ ，抽到的小梯度樣本權重乘上 $\frac{1-a}{b}$ ，讓資料分佈的估計維持不偏。
 - **EFB（Exclusive Feature Bundling）**：把很少同時非零的稀疏特徵（例如 one-hot）綁成一個特徵，減少特徵數。
 - 原生支援類別特徵。
 

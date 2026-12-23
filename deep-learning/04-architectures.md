@@ -79,7 +79,7 @@ $`\displaystyle h_t = \tanh(W_{xh}x_t + W_{hh}h_{t-1} + b), \qquad y_t = W_{hy}h
 
 ```mermaid
 flowchart LR
-    I["輸入影像"] --> C1["Conv"] --> P1["Pooling"] --> C2["Conv"] --> P2["Pooling"] --> F["Flatten"] --> FC["FC"] --> S["Softmax"]
+    I["輸入影像"] --> CP["Conv → Pooling<br/>重複好幾次"] --> F["Flatten"] --> FC["FC"] --> S["Softmax"]
 ```
 
 - **CNN = 受限的全連接層**：彈性變小，但這些限制剛好符合影像的特性，所以在影像上表現好。
@@ -124,7 +124,7 @@ flowchart LR
 
 1. 每個輸入 $a^i$ 乘上三個矩陣，得到 $q^i$ （拿去問）、 $k^i$ （被比對）、 $v^i$ （內容）；
 2. $q^1$ 和每個 $k^i$ 做內積，得到相關分數，過 softmax 變成權重 $\alpha'_{1,i}$ ；
-3. $b^1 = \sum_i \alpha'_{1,i}\, v^i$ ：**誰和 $a^1$ 最相關，誰的 $v$ 就主導 $b^1$** 。
+3. $`b^1 = \sum_i \alpha'_{1,i}\, v^i`$ ：**誰和 $a^1$ 最相關，誰的 $v$ 就主導 $b^1$** 。
 
 ```mermaid
 flowchart BT
@@ -159,7 +159,7 @@ $b^2$ 、 $b^3$ 、 $b^4$ 用同樣的方法 **同時** 算出來。要學的參
 - $A = K^\top Q$ ，每一格是兩個位置的相關分數，過 softmax 得到 **attention matrix** $A'$ ；
 - 輸出 $O = V A'$ 。
 
-上面是課程用 column 向量的寫法；論文用 row 向量，寫成 $\text{softmax}(QK^\top/\sqrt{d_k})\,V$ ，是同一件事。
+上面是課程用 column 向量的寫法；論文用 row 向量，寫成 $`\text{softmax}(QK^\top/\sqrt{d_k})\,V`$ ，是同一件事。
 
 ### 細節
 
@@ -183,10 +183,10 @@ $b^2$ 、 $b^3$ 、 $b^4$ 用同樣的方法 **同時** 算出來。要學的參
 
 ```mermaid
 flowchart LR
-    IN["輸入<br/>機 器 學 習"] --> ENC["Encoder × N<br/>self-attention + FC"]
-    ENC -->|"cross-attention"| DEC["Decoder × N<br/>masked self-attention<br/>+ cross-attention + FC"]
-    DEC --> OUT["輸出<br/>machine learning"]
-    OUT -.->|"輸出的字當下一步的輸入"| DEC
+    IN["輸入<br/>機 器 學 習"] --> ENC["Encoder"]
+    PREV["已經輸出的字<br/>BOS machine"] --> DEC["Decoder"]
+    ENC -->|"cross-attention"| DEC
+    DEC --> OUT["下一個字<br/>learning"]
 ```
 
 - **Encoder**：每個 block = self-attention → FC，各自加上 **residual + LayerNorm**，疊 N 個。輸入要先加 positional encoding。

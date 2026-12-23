@@ -77,7 +77,7 @@ n = \frac{2\sigma^2 \left(z_{1-\alpha/2} + z_{1-\beta}\right)^2}{\delta^2}
 
 ### 3. （困難）母體點擊率為 p，樣本點擊率為 $\hat p$ 。N 要多大，才能讓估計誤差的絕對值小於 d？
 
-由 CLT， $\hat p \approx N\!\left(p,\; \frac{p(1-p)}{N}\right)$ 。要讓 $P(\lvert \hat p - p \rvert \lt d) \ge 1-\alpha$ ：
+由 CLT， $`\hat p \approx N\!\left(p,\; \frac{p(1-p)}{N}\right)`$ 。要讓 $P(\lvert \hat p - p \rvert \lt d) \ge 1-\alpha$ ：
 
 ```math
 z_{1-\alpha/2}\sqrt{\frac{p(1-p)}{N}} \le d
