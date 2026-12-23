@@ -59,7 +59,7 @@ $`\displaystyle \hat\beta_1 = \frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\ba
 **該用哪個檢定**：
 
 ```mermaid
-flowchart TD
+flowchart LR
     A{"要比較什麼？"} -->|"平均數"| B{"幾組？"}
     B -->|"1–2 組"| T["t-test<br/>兩組獨立時預設用 Welch"]
     B -->|"3 組以上"| AN["ANOVA<br/>顯著後再做事後檢定"]
