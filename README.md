@@ -95,8 +95,8 @@
 | Q16 | 怎麼判斷 overfitting 和 underfitting？怎麼處理？ | 【核心】 | [訓練基礎 §5](deep-learning/01-training-fundamentals.md#5-overfitting-與-underfitting) |
 | Q17 | Adam 和 AdamW 差在哪？Adam 一定最好嗎？ | 【常用】 | [激活函數與優化器 §二.6](deep-learning/02-activation-and-optimizer.md#6-adamw) |
 | Q18 | BN 和 LN 差在哪？為什麼 normalization 有用？ | 【常用】 | [Normalization §一.6](deep-learning/03-normalization-and-dropout.md#6-為什麼-normalization-有用) |
-| Q19 | Attention 為什麼要除以 √d_k？ | 【核心】 | [經典架構 §四.2](deep-learning/04-architectures.md#2-scaled-dot-product-attention) |
-| Q20 | BERT 和 GPT 差在哪？ | 【核心】 | [經典架構 §五.2](deep-learning/04-architectures.md#2-三大家族) |
+| Q19 | Attention 為什麼要除以 √d_k？ | 【核心】 | [經典架構 §四](deep-learning/04-architectures.md#四attention) |
+| Q20 | BERT 和 GPT 差在哪？ | 【核心】 | [經典架構 §五](deep-learning/04-architectures.md#五transformer) |
 | Q21 | 一層 Transformer encoder 有多少參數？ | 【延伸】 | [Shape 與參數量](deep-learning/05-shape-and-parameters.md#transformer-參數量) |
 | Q22 | Fine-tune 時要凍結幾層？ | 【常用】 | [遷移學習 §三](deep-learning/06-transfer-learning.md#三不同情況下怎麼做資料量--相似度) |
 | Q23 | ResNet 為什麼能訓練得那麼深？ | 【常用】 | [預訓練模型](deep-learning/07-pretrained-models.md#resnet2015) |
