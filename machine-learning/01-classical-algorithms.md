@@ -1,15 +1,5 @@
 # 傳統機器學習演算法：Tree-based、Ensemble、Boosting
 
-## 速記
-
-- **Bagging 降低 variance**：平行訓練，每個模型用一份 bootstrap 樣本。**Boosting 降低 bias**：串連訓練，後面的模型修正前面的錯誤。
-- **Random Forest** = Bagging + Decision Tree + 每次分裂時隨機選一部分特徵（讓樹之間的相關性降低）。
-- **Gradient Boosting**：每一輪擬合 loss 的 **負梯度**（pseudo-residual）。用 MSE 當 loss 時，負梯度剛好等於殘差。
-- **XGBoost**：二階泰勒展開 + 正規化 + 處理缺失值的分裂。**LightGBM**：直方圖 + leaf-wise 成長 + GOSS + EFB。**CatBoost**：類別特徵用 ordered target statistics + ordered boosting + 對稱樹。
-- **Stacking**：用 out-of-fold 預測訓練 meta-model。**Blending**：用 holdout set 的預測訓練 meta-model，是 Stacking 的簡化版。
-
----
-
 ## 簡述與演進
 
 - **單一模型**：最基本的是迴歸。Linear regression 處理數值預測，logistic regression 處理分類。SVM / SVR 用最大化 margin 的方式，找出分開不同類別的最佳超平面。

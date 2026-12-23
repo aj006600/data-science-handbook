@@ -1,16 +1,5 @@
 # Case Study：信用卡詐欺偵測（極度不平衡資料）
 
-## 速記
-
-- 詐欺只佔 **0.172%**，全部猜「正常」就有 99.83% 的 accuracy，所以 **accuracy 沒有意義**。要看 **PR-AUC**、Recall@固定 Precision，或依業務成本選閾值。
-- **重新抽樣（undersampling / SMOTE）只能在訓練集做**，而且要放在 CV 的每一折裡面。測試集要維持 **原始分佈**。
-- 兩種主要思路：
-  - **監督式分類**：GBDT + class weight / 重新抽樣；
-  - **異常偵測**：autoencoder 只用正常交易訓練，重建誤差大的就是可疑交易。
-- 實務上還要考慮：依時間切分、標籤延遲（chargeback 要幾週後才知道）、即時推論的延遲、規則 + ML 混合。
-
----
-
 ## 資料集
 
 **Credit Card Fraud Detection**（ULB）：[Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)、[OpenML](https://www.openml.org/search?type=data&status=active&qualities.NumberOfInstances=between_100000_1000000&qualities.NumberOfClasses=%3D_2&id=1597&sort=runs)

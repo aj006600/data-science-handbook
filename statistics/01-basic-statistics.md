@@ -1,15 +1,5 @@
 # 基本統計知識
 
-## 速記
-
-- **OLS 公式**： $\hat\beta = (X^\top X)^{-1} X^\top y$ 。迴歸的六大假設中，前五個成立時 OLS 是 BLUE（Gauss–Markov 定理）。
-- **該用哪個檢定**：比 2 組平均用 **t-test**；比 3 組以上的平均用 **ANOVA**（ $F = MSB / MSW$ ）；比類別變數的出現頻率用 **卡方檢定**。
-- 兩獨立樣本比平均時，預設用 **Welch t-test**，不必先跑 Levene 再決定。
-- **卡方三種檢定**（適合度 / 同質性 / 獨立性）的公式都是 $\sum (O-E)^2 / E$ ，只差在假設和抽樣設計。
-- **PCA** 就是對共變異數矩陣做特徵分解，推導會用到 Lagrange multiplier。
-
----
-
 ## 一、線性迴歸（Linear Regression）
 
 ### 1. OLS 推導

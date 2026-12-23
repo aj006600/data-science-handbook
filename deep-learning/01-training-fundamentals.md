@@ -1,15 +1,5 @@
 # 深度學習訓練基礎：Gradient Descent、Backpropagation、梯度消失 / 爆炸、Over/Underfitting
 
-## 速記
-
-- **更新公式**： $W \leftarrow W - \eta \,\partial L / \partial W$ 。learning rate 太大會震盪或發散，太小會收斂很慢。
-- **Backprop** = 由輸出往輸入套 chain rule，並重複利用已經算好的中間梯度，所以計算量和一次 forward 差不多。
-- **梯度消失 / 爆炸**：反向傳播時，梯度是很多層 **權重 × 激活函數導數** 的連乘。連乘的值 < 1 會指數衰減，> 1 會指數爆炸。
-- **對策**：ReLU、He / Xavier 初始化、BN / LN、residual connection、gradient clipping、LSTM / GRU。
-- **Overfit**：train loss 低、val loss 高。**Underfit**：兩者都高。
-
----
-
 ## 1. 什麼是 Deep Learning？和傳統 ML 差在哪？
 
 - Deep learning 就是 **很多層** 的類神經網路：每一層有很多神經元，每個神經元做 $z = Wx + b$ ，再經過激活函數 $a = \sigma(z)$ ，把結果傳給下一層，最後輸出到 output layer。

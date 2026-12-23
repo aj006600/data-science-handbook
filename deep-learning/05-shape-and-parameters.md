@@ -1,18 +1,5 @@
 # Shape 與參數量計算
 
-## 速記
-
-- **Conv 輸出大小**： $\left\lfloor \frac{H + 2p - k}{s} \right\rfloor + 1$ （無條件 **捨去**）。
-- **參數量**：
-  - Dense： $F \cdot U + U$ ；
-  - Conv2D： $(k_h k_w C_{in} + 1)\, C_{out}$ ；
-  - LSTM： $4\,[U(F+U) + U]$ ；
-  - Transformer encoder 一層約 $4d^2 + 2d\,d_{ff}$ 。
-- **Multi-head attention 的 shape 流程**：(B, n, d) → reshape (B, n, h, d_k) → transpose (B, h, n, d_k) → scores (B, h, n, n) → 輸出 (B, n, d)。
-- **框架慣例不同**：PyTorch 影像是 (B, C, H, W)、Keras 是 (B, H, W, C)；PyTorch 的 LSTM 預設 **sequence 維度在前**。
-
----
-
 ## Q1：計算 Shape
 
 ### MLP

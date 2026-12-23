@@ -2,16 +2,6 @@
 
 > 合併舊筆記「Deep Learning 基本知識 IV - 預訓練模型/架構」和「Deep Learning 預訓練模型」。
 
-## 速記
-
-- **ResNet**：學殘差 $F(x) = H(x) - x$ 。如果恆等映射就是最佳解，把 $F$ 推到 0 很容易；shortcut 也讓梯度能直接往回流。解決的是 **degradation**（越深的網路連訓練誤差都越高），不是 overfitting。
-- **EfficientNet**：先用 NAS 找出基礎網路 B0，再用 **compound scaling** 同時放大深度、寬度、解析度。
-- **MobileNet / Xception**：depthwise separable convolution，計算量約為一般卷積的 1/8 – 1/9。
-- **物件偵測**：two-stage（Faster R-CNN，準）vs. one-stage（YOLO / SSD，快）；DETR 用 Transformer，不需要 anchor 和 NMS。
-- **NLP**：BERT（encoder，理解）/ GPT（decoder，生成）/ T5（encoder-decoder）。
-
----
-
 ## 一、CNN 經典架構演進
 
 ```mermaid

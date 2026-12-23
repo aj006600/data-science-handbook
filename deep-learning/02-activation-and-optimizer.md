@@ -1,14 +1,5 @@
 # 激活函數（Activation Function）與優化器（Optimizer）
 
-## 速記
-
-- **隱藏層**：CNN 預設用 ReLU，Transformer 用 GELU / SwiGLU。**輸出層**：迴歸用 linear、二元分類用 sigmoid、多分類用 softmax、多標籤用每類各一個 sigmoid。
-- **Sigmoid / tanh 會飽和**，容易梯度消失。**ReLU** 在 $x \gt 0$ 時導數為 1，但有 dying ReLU 的問題。
-- **Softmax** 處處平滑可微。數值上要先減掉最大值，避免 overflow；搭配 cross-entropy 時梯度是 $p - y$ 。
-- **Optimizer 演進**：SGD → Momentum（累積方向）；AdaGrad → RMSProp（每個參數各自的 learning rate）；兩者合起來是 **Adam**，再把 weight decay 解耦出來就是 **AdamW**（目前訓練 Transformer 的預設）。
-
----
-
 ## 一、Activation Function
 
 為什麼需要激活函數：沒有非線性的話，疊再多層都等價於一層線性轉換。

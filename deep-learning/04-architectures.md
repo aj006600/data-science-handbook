@@ -1,22 +1,5 @@
 # 經典架構：MLP、RNN、CNN、Attention、Transformer
 
-## 速記
-
-- **MLP**：全連接層疊起來，對資料結構沒有任何先驗假設，適合表格資料，或當作模型最後的分類頭。
-- **RNN**：每個時間點共用同一組權重，把記憶一路往後傳。缺點是要依序計算、不能平行，長距離依賴也學不好。LSTM / GRU 用 gate 緩解梯度消失。
-- **CNN**：局部連接 + 權重共享 → 參數少，具有平移等變性（translation equivariance）；疊越多層，看到的範圍越大，抓到的特徵越抽象。
-- **Attention**： $\text{softmax}(QK^\top/\sqrt{d_k})\,V$ 。每個位置都能直接看到所有位置，複雜度是 $O(n^2)$ 。
-- **Transformer** 三大家族：encoder-only（BERT，理解）、decoder-only（GPT，生成，現在的 LLM 都是這種）、encoder-decoder（T5，翻譯 / 摘要）。
-
-| | MLP | RNN / LSTM | CNN | Transformer |
-|---|---|---|---|---|
-| 先驗假設（inductive bias） | 無 | 順序、時間局部性 | 空間局部性、平移等變 | 很弱（要靠大量資料） |
-| 能否平行計算 | ✅ | ❌（要依序算） | ✅ | ✅ |
-| 長距離依賴 | — | 弱 | 要疊很多層 | 強（直接相連） |
-| 典型資料 | 表格 | 序列、時間序列 | 影像、訊號 | 文字、影像、幾乎所有資料 |
-
----
-
 ## 一、MLP（Multi-Layer Perceptron）
 
 - 最基礎的 feedforward 神經網路，就是多層全連接（FC / Dense）層，中間加非線性激活函數。「ANN」是類神經網路的泛稱，MLP 是其中最基本的一種。
@@ -166,3 +149,12 @@ flowchart TB
 - shape 和參數量的計算見 [Shape 與參數量](05-shape-and-parameters.md#transformer-encoder)。
 
 > 參考：李宏毅《機器學習 2021》（Self-attention、Transformer 章節）
+
+## 六、四種架構比較
+
+| | MLP | RNN / LSTM | CNN | Transformer |
+|---|---|---|---|---|
+| 先驗假設（inductive bias） | 無 | 順序、時間局部性 | 空間局部性、平移等變 | 很弱（要靠大量資料） |
+| 能否平行計算 | ✅ | ❌（要依序算） | ✅ | ✅ |
+| 長距離依賴 | — | 弱 | 要疊很多層 | 強（直接相連） |
+| 典型資料 | 表格 | 序列、時間序列 | 影像、訊號 | 文字、影像、幾乎所有資料 |
