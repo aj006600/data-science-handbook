@@ -151,7 +151,7 @@ $(B, n, d)$ → Linear( $d \to d_{ff}$ ) → $(B, n, d_{ff})$ → 激活函數 �
 
 ## 延伸：其他推導題
 
-其他常考的推導題放在各自的主題：
+其他推導題放在各自的主題：
 
 - Gradient Descent 計算 → [訓練基礎 §2](01-training-fundamentals.md#計算範例learning-rate-的影響)
 - Back Propagation 計算 → [訓練基礎 §3](01-training-fundamentals.md#計算範例單一神經元)

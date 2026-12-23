@@ -13,7 +13,7 @@
 - 延伸：Random Forest = Bagging + Decision Tree；GBDT = Gradient Boost + Decision Tree；GBDT 再延伸出 XGBoost、LightGBM、CatBoost。
 
 > [!NOTE]
-> 林軒田課程裡的「blending」泛指「先訓練好子模型再組合」，和 Kaggle 社群說的「Blending」（用 holdout set 做的 Stacking 簡化版，見下文）是不同的東西，面試時要講清楚指哪一個。
+> 林軒田課程裡的「blending」泛指「先訓練好子模型再組合」，和 Kaggle 社群說的「Blending」（用 holdout set 做的 Stacking 簡化版，見下文）是不同的東西，要分清楚指的是哪一個。
 
 ---
 

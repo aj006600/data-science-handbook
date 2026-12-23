@@ -55,7 +55,7 @@
 > - 檢定前序列要先平穩；
 > - 結果對 lag 數的選擇很敏感。
 >
-> 面試時不能說「x 對 y 有因果關係」，要講清楚這個限制。
+> 所以就算檢定顯著，也不能直接下「x 造成 y」的結論。
 
 > 參考：[Granger causality test](https://www.cnblogs.com/anai/p/13083048.html)
 
