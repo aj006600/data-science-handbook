@@ -15,9 +15,9 @@
 
 ### 1. 公式（BN、LN 都一樣，差別在統計量在哪個維度上算）
 
-$$
+```math
 \hat x = \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}}, \qquad y = \gamma \hat x + \beta
-$$
+```
 
 - $\gamma$ 、 $\beta$ 是可學習的參數。標準化之後，網路還能自己學回需要的尺度和平移。
 

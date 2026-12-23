@@ -34,9 +34,9 @@
 - **Linear Regression**： $y = X\beta + \varepsilon$ ，用 OLS 最小化 MSE。假設與推導見 [基本統計知識](../statistics/01-basic-statistics.md#一線性迴歸linear-regression)。
 - **Logistic Regression**：雖然名字有 regression，其實是 **分類模型**。
 
-$$
+```math
 p(y=1 \mid x) = \sigma(w^\top x + b) = \frac{1}{1+e^{-(w^\top x + b)}}
-$$
+```
 
 - log-odds 和 $x$ 呈線性關係，所以決策邊界是線性的。
 - loss 是 binary cross-entropy，等於做最大概似估計（MLE）。
@@ -65,15 +65,15 @@ $$
 
 每一層做一次切分（切一刀），選擇讓 **資訊增益（Information Gain）** 最大、也就是讓不純度下降最多的切法，一層一層往下分。
 
-$$
+```math
 \text{Entropy}: H = -\sum_k p_k \log_2 p_k
 \qquad
 \text{Gini}: G = 1 - \sum_k p_k^2
-$$
+```
 
-$$
+```math
 IG = H(\text{parent}) - \sum_{c \in \text{children}} \frac{n_c}{n} H(c)
-$$
+```
 
 - **迴歸樹**：改用「MSE 下降量」決定怎麼切。
 - **常見演算法**：ID3（information gain）、C4.5（gain ratio，修正 IG 偏好多值特徵的問題）、CART（Gini、二元切分，也能做迴歸）。
@@ -165,16 +165,16 @@ AdaBoost 是 **最經典的 Boosting 演算法**（等價於最小化 exponentia
 
 每一輪 $t$ ：
 
-$$
+```math
 \varepsilon_t = \frac{\sum_i w_i \,\mathbb 1[h_t(x_i)\ne y_i]}{\sum_i w_i},
 \qquad
 \alpha_t = \frac{1}{2}\ln\frac{1-\varepsilon_t}{\varepsilon_t}
-$$
+```
 
-$$
+```math
 w_i \leftarrow w_i \cdot \exp\!\big(-\alpha_t\, y_i\, h_t(x_i)\big)
 \quad\text{（做錯的樣本權重變大，做對的變小，再正規化）}
-$$
+```
 
 最終模型： $H(x) = \text{sign}\left(\sum_t \alpha_t h_t(x)\right)$ 。準確率越高的弱學習器， $\alpha_t$ 越大。
 
@@ -187,11 +187,11 @@ $$
 
 每一輪用新的模型 $h_m$ 去擬合 **loss 對目前預測的負梯度**（pseudo-residual），再加到模型上：
 
-$$
+```math
 r_i = -\frac{\partial L(y_i, F(x_i))}{\partial F(x_i)},
 \qquad
 F_m(x) = F_{m-1}(x) + \eta\, h_m(x)
-$$
+```
 
 - 當 $L$ 是 MSE 時， $r_i = y_i - F(x_i)$ ，剛好就是殘差，所以才會有「擬合殘差」的直覺說法。
 - 換成其他可微分的 loss（log loss、Huber 等），同一套方法就能處理 Regression / Classification / Ranking。
@@ -251,19 +251,19 @@ GBDT 的工程化與正規化版本，核心有三點：
 
 **(1) 二階泰勒展開 + 正規化的目標函數**。第 $t$ 棵樹 $f$ 的目標：
 
-$$
+```math
 \mathcal L^{(t)} \approx \sum_i \Big[g_i f(x_i) + \tfrac12 h_i f(x_i)^2\Big] + \gamma T + \tfrac12\lambda\sum_{j=1}^{T} w_j^2
-$$
+```
 
 其中 $g_i$ 、 $h_i$ 是 loss 的一階、二階導數， $T$ 是葉子數， $w_j$ 是葉子的輸出值。
 
 **(2) 最佳葉子權重與分裂增益有封閉解**（ $G$ 、 $H$ 是落在該葉子的 $g$ 、 $h$ 總和）：
 
-$$
+```math
 w_j^{\ast} = -\frac{G_j}{H_j+\lambda},
 \qquad
 \text{Gain} = \frac12\left[\frac{G_L^2}{H_L+\lambda} + \frac{G_R^2}{H_R+\lambda} - \frac{(G_L+G_R)^2}{H_L+H_R+\lambda}\right] - \gamma
-$$
+```
 
 $\gamma$ 是「多一片葉子」的懲罰：Gain 小於 0 就不切，等於內建剪枝。
 

@@ -23,7 +23,7 @@
 | $F$ | 輸入特徵數 |
 | $U$ | 神經元數（units） |
 
-- $\text{shape}_{in} = (B, F)$ ， $\text{shape}_{out} = (B, U)$ 。
+- $`\text{shape}_{in} = (B, F)`$ ， $`\text{shape}_{out} = (B, U)`$ 。
 - 權重矩陣的 shape 在不同框架裡是反過來的：Keras 是 $(F, U)$ ，PyTorch `nn.Linear` 的 `weight` 是 $(U, F)$ （out_features, in_features）。
 
 ### LSTM
@@ -57,13 +57,13 @@
 
 **輸出大小**：
 
-$$
+```math
 H_{out} = \left\lfloor \frac{H_{in} + 2p - d\,(k_h - 1) - 1}{s} \right\rfloor + 1
 \;\overset{d=1}{=}\;
 \left\lfloor \frac{H_{in} + 2p - k_h}{s} \right\rfloor + 1
-$$
+```
 
-$W_{out}$ 同理， $\text{shape}_{out} = (H_{out}, W_{out}, C_{out})$ 。
+$W_{out}$ 同理， $`\text{shape}_{out} = (H_{out}, W_{out}, C_{out})`$ 。
 
 - **Same padding**（ $s=1$ 、 $k$ 為奇數）： $p = \frac{k-1}{2}$ 。這個公式只在這個條件下成立，不是通用的。
 - **例：ResNet 的第一層**

@@ -48,9 +48,9 @@ flowchart TB
 
 **想法**：理論上，深層網路至少能和淺層網路一樣好：多出來的層只要學成恆等映射（identity mapping）就好。但實際上，要讓好幾層非線性層剛好學成恆等映射很困難。ResNet 改成學 **殘差**：
 
-$$
+```math
 H(x) = F(x) + x \quad\Longrightarrow\quad F(x) = H(x) - x
-$$
+```
 
 - 如果恆等映射就是最佳解，只要把 $F(x)$ 推向 0（權重往 0 學）就好，比從頭學出恆等映射簡單得多。
 - **Shortcut connection** 讓梯度可以沿著恆等路徑直接回傳，也緩解了梯度消失。
@@ -101,10 +101,10 @@ flowchart TB
 
 **Compound scaling**：用一個係數 $\phi$ 同時放大三者。
 
-$$
+```math
 d = \alpha^\phi,\quad w = \beta^\phi,\quad r = \gamma^\phi,
 \qquad \text{s.t.}\ \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2,\ \ \alpha,\beta,\gamma \ge 1
-$$
+```
 
 所以 $\phi$ 每加 1，FLOPs 約變成 2 倍。論文的結果是 $\alpha=1.2$ 、 $\beta=1.1$ 、 $\gamma=1.15$ ， $\phi$ 從小到大就得到 B1 – B7。
 

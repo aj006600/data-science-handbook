@@ -38,9 +38,9 @@
 
 ### 用 Youden's J 選閾值
 
-$$
+```math
 J = TPR - FPR = \text{Sensitivity} + \text{Specificity} - 1
-$$
+```
 
 讓 $J$ 最大的閾值，就是 ROC 曲線上離對角線（垂直距離）最遠的點。
 

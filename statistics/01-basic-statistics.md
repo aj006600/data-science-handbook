@@ -16,22 +16,22 @@
 
 模型： $y = X\beta + \varepsilon$ ，目標是最小化殘差平方和：
 
-$$
+```math
 \min_\beta \; \lVert y - X\beta \rVert^2
-$$
+```
 
 對 $\beta$ 微分並令其為 0：
 
-$$
+```math
 -2X^\top (y - X\beta) = 0 \;\Rightarrow\; X^\top X \beta = X^\top y \;\Rightarrow\; \hat\beta = (X^\top X)^{-1} X^\top y
-$$
+```
 
 - $X^\top X$ 必須可逆，也就是不能有完全共線性。
 - 簡單迴歸（單一 $x$ ）的版本：
 
-$$
+```math
 \hat\beta_1 = \frac{\sum (x_i-\bar x)(y_i-\bar y)}{\sum (x_i-\bar x)^2}, \qquad \hat\beta_0 = \bar y - \hat\beta_1 \bar x
-$$
+```
 
 ### 2. 六大假設
 
@@ -88,17 +88,17 @@ p-value、型一 / 型二錯誤、檢定力的定義，見 [常見統計問題 �
 
 **變異拆解**（ $k$ 組，總樣本數 $N$ ，第 $i$ 組有 $n_i$ 個樣本）：
 
-$$
+```math
 \underbrace{\sum_{i}\sum_{j}(x_{ij}-\bar x)^2}_{SST\ \text{總變異}}
 = \underbrace{\sum_{i} n_i(\bar x_i-\bar x)^2}_{SSB\ \text{組間變異}}
 + \underbrace{\sum_{i}\sum_{j}(x_{ij}-\bar x_i)^2}_{SSW\ \text{組內變異}}
-$$
+```
 
 **檢定統計量**：
 
-$$
+```math
 F = \frac{MSB}{MSW} = \frac{SSB/(k-1)}{SSW/(N-k)} \sim F(k-1,\; N-k)
-$$
+```
 
 | 來源 | SS | df | MS | F |
 |---|---|---|---|---|
@@ -122,9 +122,9 @@ $$
 
 核心想法：**觀察到的次數 $O$ 和「假設成立時」預期的次數 $E$ 差多少**。
 
-$$
+```math
 \chi^2 = \sum \frac{(O - E)^2}{E}
-$$
+```
 
 | 檢定 | 問題 | 期望次數 $E$ | 自由度 | 例子 |
 |---|---|---|---|---|
@@ -141,9 +141,9 @@ $$
 
 **例 1：適合度檢定**。台北市抽 1000 人，男 470、女 530。 $H_0$ ：男女比例為 1:1 → $E = 500, 500$ 。
 
-$$
+```math
 \chi^2 = \frac{(470-500)^2}{500} + \frac{(530-500)^2}{500} = 1.8 + 1.8 = 3.6
-$$
+```
 
 $df = 1$ ，臨界值 3.84，所以 **不拒絕 $H_0$** （p ≈ 0.058）。
 
@@ -157,9 +157,9 @@ $df = 1$ ，臨界值 3.84，所以 **不拒絕 $H_0$** （p ≈ 0.058）。
 
 期望次數：點擊欄每組 $1000 \times 230 / 2000 = 115$ ，未點擊欄每組 $885$ 。
 
-$$
+```math
 \chi^2 = \frac{15^2}{115}\times 2 + \frac{15^2}{885}\times 2 \approx 3.91 + 0.51 = 4.42
-$$
+```
 
 $df=1$ ，p ≈ 0.035 < 0.05，所以 **拒絕 $H_0$** ：新舊版的點擊率有顯著差異。這和雙比例 z-test 等價（ $z^2 = \chi^2$ ）。
 
@@ -174,16 +174,16 @@ $df=1$ ，p ≈ 0.035 < 0.05，所以 **拒絕 $H_0$** ：新舊版的點擊率�
 
 **推導**：先把資料置中，共變異數矩陣為 $\Sigma = \frac{1}{n-1}X^\top X$ 。
 
-$$
+```math
 \max_w \; w^\top \Sigma w \quad \text{s.t.} \quad w^\top w = 1
-$$
+```
 
 用 Lagrange multiplier（見下一節）：
 
-$$
+```math
 \mathcal L = w^\top \Sigma w - \lambda (w^\top w - 1), \qquad
 \frac{\partial \mathcal L}{\partial w} = 2\Sigma w - 2\lambda w = 0 \;\Rightarrow\; \Sigma w = \lambda w
-$$
+```
 
 所以 $w$ 是 $\Sigma$ 的 **特徵向量**，投影後的變異數是 $w^\top \Sigma w = \lambda$ 。依特徵值由大到小取前 $k$ 個方向，解釋變異比例為 $\lambda_i / \sum_j \lambda_j$ 。
 
@@ -200,9 +200,9 @@ $$
 
 - 想在 $g(x,y)=c$ 的限制下求 $f(x,y)$ 的極值，等同於對下式的每個變數微分並令其為 0：
 
-$$
+```math
 F(x,y,\lambda) = f(x,y) + \lambda\,(g(x,y)-c)
-$$
+```
 
 - **例**：在 $x+y=10$ 的限制下，求 $f=xy$ 的最大值。
   $F = xy + \lambda(x+y-10)$ → $y+\lambda=0$ 、 $x+\lambda=0$ 、 $x+y=10$ → $x=y=5$ ，最大值 $f=25$ 。

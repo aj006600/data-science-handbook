@@ -72,9 +72,9 @@
 
 以兩組平均的比較為例，每組需要的樣本數：
 
-$$
+```math
 n = \frac{2\sigma^2 \left(z_{1-\alpha/2} + z_{1-\beta}\right)^2}{\delta^2}
-$$
+```
 
 | 參數 | 方向 | 樣本數 |
 |---|---|---|
@@ -88,13 +88,13 @@ $$
 
 ### 3. （困難）母體點擊率為 p，樣本點擊率為 $\hat p$ 。N 要多大，才能讓估計誤差的絕對值小於 d？
 
-由 CLT， $\hat p \approx N\!\left(p,\; \frac{p(1-p)}{N}\right)$ 。要讓 $P(\lvert \hat p - p \rvert < d) \ge 1-\alpha$ ：
+由 CLT， $\hat p \approx N\!\left(p,\; \frac{p(1-p)}{N}\right)$ 。要讓 $P(\lvert \hat p - p \rvert \lt d) \ge 1-\alpha$ ：
 
-$$
+```math
 z_{1-\alpha/2}\sqrt{\frac{p(1-p)}{N}} \le d
 \;\Rightarrow\;
 N \ge \frac{z_{1-\alpha/2}^2\, p(1-p)}{d^2}
-$$
+```
 
 - **p 未知時**：因為 $p(1-p) \le 1/4$ ，取保守值 $N \ge \dfrac{z^2}{4d^2}$ 。例：95% 信心、d = 1% → $N \ge 1.96^2/(4 \times 0.0001) = 9604$ 。
 - **p 已知很小時**（點擊率通常只有幾 %）：例如 p ≈ 2%，代入得 $N \ge 1.96^2 \times 0.0196 / 0.0001 \approx 753$ 。
@@ -130,9 +130,9 @@ $$
 2. **整體顯著只代表「至少一組不同」**，不知道是哪一組，所以要做 **事後檢定（post-hoc）**。
 3. **為什麼不能直接兩兩比較**：5 組兩兩比較共 $\binom{5}{2}=10$ 次。每次 $\alpha=0.05$ 時，至少一次誤判的機率（FWER）為
 
-$$
+```math
 1 - 0.95^{10} \approx 40\%
-$$
+```
 
 4. **校正方法**：
    - Tukey HSD：所有組別兩兩比較，搭配 ANOVA；
@@ -162,11 +162,11 @@ $$
 
 ### 2. （中等）什麼是正規化？在目標函數加入 L1 / L2 norm 對參數估計有什麼影響？
 
-$$
+```math
 \text{Lasso (L1)}:\; \min_\beta \lVert y-X\beta\rVert^2 + \lambda\lVert\beta\rVert_1
 \qquad
 \text{Ridge (L2)}:\; \min_\beta \lVert y-X\beta\rVert^2 + \lambda\lVert\beta\rVert_2^2
-$$
+```
 
 - **共同效果**：把係數往 0 縮小，用一點偏誤換來較低的變異（bias–variance tradeoff），降低 overfitting。
 - **L1（Lasso）**：會讓部分係數 **剛好變成 0**，產生稀疏解，等於自動做特徵選擇。幾何直覺：限制區域是菱形，最佳解容易落在座標軸上的角。貝氏觀點：Laplace prior。
@@ -178,9 +178,9 @@ $$
 
 - **Kernel regression（Nadaraya–Watson）**：用 kernel 函數依距離加權，對附近樣本的 $y$ 取加權平均。
 
-$$
+```math
 \hat y(x) = \frac{\sum_i K_h(x - x_i)\, y_i}{\sum_i K_h(x - x_i)}
-$$
+```
 
 - 頻寬 $h$ 控制平滑程度： $h$ 小 → 曲線抖、高變異； $h$ 大 → 過度平滑、高偏誤。
 - **優點**：無母數，不需要假設函數形式，可以抓非線性關係。

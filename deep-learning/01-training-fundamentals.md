@@ -33,9 +33,9 @@
 2. 計算 loss 對 $W$ 的微分（梯度）。
 3. 往梯度的 **反方向** 更新：
 
-$$
+```math
 W_{t+1} = W_t - \eta \,\frac{\partial L}{\partial W}\bigg|_{W_t}
-$$
+```
 
    一次走多大步，取決於 (a) 梯度的大小 (b) learning rate $\eta$ 的大小。
 
@@ -58,10 +58,10 @@ $L(w) = (w-3)^2$ ，梯度 $\frac{dL}{dw} = 2(w-3)$ ， $w_0 = 0$ ， $\eta = 0.
 
 一般式是 $w_{t+1} - 3 = (1 - 2\eta)(w_t - 3)$ ：
 
-- $0 < \eta < 0.5$ ：單調收斂到 3；
-- $0.5 < \eta < 1$ ：在 3 的兩側來回震盪，但仍會收斂；
+- $0 \lt \eta \lt 0.5$ ：單調收斂到 3；
+- $0.5 \lt \eta \lt 1$ ：在 3 的兩側來回震盪，但仍會收斂；
 - $\eta = 1$ ：在 0 和 6 之間來回跳，永遠不收斂；
-- $\eta > 1$ ：發散。
+- $\eta \gt 1$ ：發散。
 
 > [!NOTE]
 > 深度學習的 loss 不是凸函數，GD 可能停在局部最小值或 **鞍點**（saddle point）。在高維空間裡，鞍點比局部最小值常見得多。Momentum、Adam 這類 optimizer 能幫忙跨過去。
@@ -78,19 +78,19 @@ $L(w) = (w-3)^2$ ，梯度 $\frac{dL}{dw} = 2(w-3)$ ， $w_0 = 0$ ， $\eta = 0.
 
 **Forward**：
 
-$$
+```math
 z = 0.5, \quad a = \sigma(0.5) \approx 0.6225, \quad L = \tfrac12(0.6225-1)^2 \approx 0.0713
-$$
+```
 
 **Backward**（chain rule）：
 
-$$
+```math
 \frac{\partial L}{\partial w}
 = \underbrace{\frac{\partial L}{\partial a}}_{a-y\,=\,-0.3775}
 \cdot \underbrace{\frac{\partial a}{\partial z}}_{a(1-a)\,=\,0.2350}
 \cdot \underbrace{\frac{\partial z}{\partial w}}_{x\,=\,1}
 \approx -0.0887
-$$
+```
 
 **更新**（ $\eta = 0.5$ ）： $w \leftarrow 0.5 - 0.5 \times (-0.0887) \approx 0.5444$ 。
 
@@ -100,11 +100,11 @@ $$
 
 令 $\delta^{(l)} = \partial L / \partial z^{(l)}$ ：
 
-$$
+```math
 \delta^{(l)} = \left(W^{(l+1)\top}\delta^{(l+1)}\right) \odot \sigma'\!\left(z^{(l)}\right),
 \qquad
 \frac{\partial L}{\partial W^{(l)}} = \delta^{(l)}\, a^{(l-1)\top}
-$$
+```
 
 ---
 
@@ -127,7 +127,7 @@ $$
 
 | 方法 | 主要解決 | 說明 |
 |---|---|---|
-| ReLU 家族 | 消失 | $x>0$ 時導數為 1。缺點是 dying ReLU，可改用 Leaky ReLU、GELU |
+| ReLU 家族 | 消失 | $x \gt 0$ 時導數為 1。缺點是 dying ReLU，可改用 Leaky ReLU、GELU |
 | 好的權重初始化 | 兩者 | 讓每層輸出的變異數維持穩定。Xavier： $Var(W)=\frac{2}{n_{in}+n_{out}}$ （tanh / sigmoid）；He： $Var(W)=\frac{2}{n_{in}}$ （ReLU） |
 | Batch / Layer Normalization | 兩者 | 穩定每層輸入的分佈，可以用較大的 learning rate（見 [Normalization](03-normalization-and-dropout.md)） |
 | Residual connection | 消失 | 提供恆等路徑讓梯度直接往回流（ResNet、Transformer） |

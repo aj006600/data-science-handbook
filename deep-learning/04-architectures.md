@@ -41,9 +41,9 @@ flowchart LR
 
 隱藏層每次的輸出都會存進「記憶」（hidden state）。下一個時間點有新的輸入時，隱藏層除了看當下的輸入 $x_t$ ，也會看記憶裡的 $h_{t-1}$ 。
 
-$$
+```math
 h_t = \tanh(W_{xh}x_t + W_{hh}h_{t-1} + b), \qquad y_t = W_{hy}h_t
-$$
+```
 
 ```mermaid
 flowchart LR
@@ -108,9 +108,9 @@ Seq2seq 把整句話壓成一個固定長度的向量，句子一長，資訊就
 
 ### 2. Scaled Dot-Product Attention
 
-$$
+```math
 \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
-$$
+```
 
 - **Q（Query）**：我要找什麼；**K（Key）**：我有什麼；**V（Value）**：實際要拿的內容。
 - **為什麼要除以 $\sqrt{d_k}$** ：Q、K 的內積的變異數會隨 $d_k$ 成長，數值太大會讓 softmax 飽和、梯度變得很小。
