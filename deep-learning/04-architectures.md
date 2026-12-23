@@ -47,9 +47,7 @@ flowchart LR
 
 隱藏層除了看當下的輸入 $x_t$ ，也會看記憶裡的 $h_{t-1}$ ：
 
-```math
-h_t = \tanh(W_{xh}x_t + W_{hh}h_{t-1} + b), \qquad y_t = W_{hy}h_t
-```
+$`\displaystyle h_t = \tanh(W_{xh}x_t + W_{hh}h_{t-1} + b), \qquad y_t = W_{hy}h_t`$
 
 用 BPTT（Backpropagation Through Time）訓練。梯度要連乘很多次 $W_{hh}$ ，所以 **容易梯度消失**（見 [訓練基礎](01-training-fundamentals.md#4-梯度消失vanishing與梯度爆炸exploding)）。
 
@@ -126,9 +124,7 @@ Seq2seq 把整句話壓成一個固定長度的向量，句子一長，資訊就
 
 ### 2. Scaled Dot-Product Attention
 
-```math
-\text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
-```
+$`\displaystyle \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{QK^\top}{\sqrt{d_k}}\right)V`$
 
 - **為什麼要除以 $\sqrt{d_k}$** ：Q、K 的內積的變異數會隨 $d_k$ 成長，數值太大會讓 softmax 飽和、梯度變得很小。
 - **Self-attention**：Q、K、V 都來自同一個序列，每個 token 都能直接和其他所有 token 互動 → 能抓全局資訊，但計算量是 $O(n^2 d)$ （ $n$ 是序列長度）。
