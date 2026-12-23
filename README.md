@@ -86,10 +86,10 @@
 | Q7 | 線性迴歸有哪些假設？違反了會怎樣？ | 【核心】 | [基本統計 §一.2](statistics/01-basic-statistics.md#2-六大假設) |
 | Q8 | t-test、ANOVA、卡方檢定各在什麼時候用？ | 【核心】 | [基本統計 §二](statistics/01-basic-statistics.md#二假設檢定) |
 | Q9 | L1 和 L2 正規化差在哪？ | 【核心】 | [統計常見問題 §四.2](statistics/02-common-questions.md#2-中等什麼是正規化在目標函數加入-l1--l2-norm-對參數估計有什麼影響) |
-| Q10 | Bagging 和 Boosting 差在哪？ | 【核心】 | [傳統演算法 §二](machine-learning/01-classical-algorithms.md#類別二一邊訓練子模型一邊組合) |
-| Q11 | Gradient Boosting 為什麼叫「gradient」？ | 【常用】 | [傳統演算法 §二.4](machine-learning/01-classical-algorithms.md#4-gradient-boosting) |
-| Q12 | XGBoost、LightGBM、CatBoost 差在哪？ | 【常用】 | [傳統演算法 §三](machine-learning/01-classical-algorithms.md#xgboost-vs-lightgbm-vs-catboost) |
-| Q13 | 資料不平衡時要看什麼指標？為什麼 ROC-AUC 會太樂觀？ | 【核心】 | [評估指標](machine-learning/02-evaluation-metrics.md#指標) |
+| Q10 | Bagging 和 Boosting 差在哪？ | 【核心】 | [傳統演算法 §二](machine-learning/01-classical-algorithms.md#二ensemblebagging-vs-boosting) |
+| Q11 | Gradient Boosting 為什麼叫「gradient」？ | 【常用】 | [傳統演算法 §二](machine-learning/01-classical-algorithms.md#gradient-boosting) |
+| Q12 | XGBoost、LightGBM、CatBoost 差在哪？ | 【常用】 | [傳統演算法 §四](machine-learning/01-classical-algorithms.md#四gbdtxgboost-vs-lightgbm-vs-catboost) |
+| Q13 | 資料不平衡時要看什麼指標？為什麼 ROC-AUC 會太樂觀？ | 【核心】 | [評估指標](machine-learning/02-evaluation-metrics.md#分類問題) |
 | Q14 | 不平衡資料怎麼處理？有哪些陷阱？ | 【核心】 | [詐欺偵測案例](case-studies/credit-card-fraud-detection.md#常見陷阱) |
 | Q15 | 梯度消失 / 爆炸的原因和解法？ | 【核心】 | [訓練基礎 §4](deep-learning/01-training-fundamentals.md#4-梯度消失vanishing與梯度爆炸exploding) |
 | Q16 | 怎麼判斷 overfitting 和 underfitting？怎麼處理？ | 【核心】 | [訓練基礎 §5](deep-learning/01-training-fundamentals.md#5-overfitting-與-underfitting) |

@@ -44,7 +44,7 @@
 > [!WARNING]
 > 1. **先抽樣再切分 → 資料洩漏**。SMOTE 合成的樣本會帶著測試資料的資訊。應該 **先切分，再只對訓練集抽樣**；做 CV 時要把抽樣放進每一折裡（例如 `imblearn` 的 `Pipeline`）。
 > 2. **在抽樣過的測試集上評估 → 分數虛高**。很多 notebook 的「F1 97%」是在 undersampling 後、正負樣本接近 1:1 的測試集上算的，換回真實比例（0.172%）後 Precision 會大幅下降。測試集一定要維持 **原始分佈**。
-> 3. **用 accuracy 或 ROC-AUC 當主要指標**。極度不平衡時，ROC-AUC 看起來會很樂觀（見 [評估指標](../machine-learning/02-evaluation-metrics.md#指標)）。資料集作者建議用 **AUPRC（PR-AUC）**。
+> 3. **用 accuracy 或 ROC-AUC 當主要指標**。極度不平衡時，ROC-AUC 看起來會很樂觀（見 [評估指標](../machine-learning/02-evaluation-metrics.md#分類問題)）。資料集作者建議用 **AUPRC（PR-AUC）**。
 > 4. **隨機切分**。詐欺手法會隨時間改變，應該 **依時間切分**（用 `Time` 欄位），才能模擬上線後的情況。
 
 ---
