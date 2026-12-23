@@ -93,11 +93,11 @@
 | Q14 | 不平衡資料怎麼處理？有哪些陷阱？ | 【核心】 | [詐欺偵測案例](case-studies/credit-card-fraud-detection.md#常見陷阱) |
 | Q15 | 梯度消失 / 爆炸的原因和解法？ | 【核心】 | [訓練基礎 §4](deep-learning/01-training-fundamentals.md#4-梯度消失vanishing與梯度爆炸exploding) |
 | Q16 | 怎麼判斷 overfitting 和 underfitting？怎麼處理？ | 【核心】 | [訓練基礎 §5](deep-learning/01-training-fundamentals.md#5-overfitting-與-underfitting) |
-| Q17 | Adam 和 AdamW 差在哪？Adam 一定最好嗎？ | 【常用】 | [激活函數與優化器 §二.6](deep-learning/02-activation-and-optimizer.md#6-adamw) |
-| Q18 | BN 和 LN 差在哪？為什麼 normalization 有用？ | 【常用】 | [Normalization §一.6](deep-learning/03-normalization-and-dropout.md#6-為什麼-normalization-有用) |
+| Q17 | Adam 和 AdamW 差在哪？Adam 一定最好嗎？ | 【常用】 | [激活函數與優化器 §二](deep-learning/02-activation-and-optimizer.md#二optimizer) |
+| Q18 | BN 和 LN 差在哪？為什麼 normalization 有用？ | 【常用】 | [Normalization §一](deep-learning/03-normalization-and-dropout.md#一normalization) |
 | Q19 | Attention 為什麼要除以 √d_k？ | 【核心】 | [經典架構 §四](deep-learning/04-architectures.md#四self-attention) |
 | Q20 | BERT 和 GPT 差在哪？ | 【核心】 | [經典架構 §五](deep-learning/04-architectures.md#五transformer) |
-| Q21 | 一層 Transformer encoder 有多少參數？ | 【延伸】 | [Shape 與參數量](deep-learning/05-shape-and-parameters.md#transformer-參數量) |
+| Q21 | 一層 Transformer encoder 有多少參數？ | 【延伸】 | [Shape 與參數量](deep-learning/05-shape-and-parameters.md#四transformer) |
 | Q22 | Fine-tune 時要凍結幾層？ | 【常用】 | [遷移學習 §三](deep-learning/06-transfer-learning.md#三不同情況下怎麼做資料量--相似度) |
 | Q23 | ResNet 為什麼能訓練得那麼深？ | 【常用】 | [預訓練模型](deep-learning/07-pretrained-models.md#resnet2015) |
 | Q24 | ARIMA 的 p、d、q 怎麼決定？ | 【常用】 | [時間序列 §3.4](data-analysis/02-time-series.md#34-處理非平穩用-acf--pacf-定階) |

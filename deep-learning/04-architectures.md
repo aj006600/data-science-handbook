@@ -108,7 +108,7 @@ flowchart LR
 - **兩層 3×3 卷積** 的 receptive field 等於一層 5×5，但參數只要 $18C^2$ ，5×5 要 $25C^2$ ，中間還多一次非線性（VGG 的想法）。
 - **1×1 卷積**：混合不同 channel 的資訊、降維，省下運算（Inception、ResNet bottleneck 都有用）。
 - 和 ViT 比：CNN 的先驗假設強，資料不多時通常比較好訓練（見 [Self-attention](#四self-attention) 的 vs. CNN）。
-- 經典模型（VGG、ResNet、EfficientNet……）見 [預訓練模型](07-pretrained-models.md)；shape 和參數量的計算見 [Shape 與參數量](05-shape-and-parameters.md#cnn)。
+- 經典模型（VGG、ResNet、EfficientNet……）見 [預訓練模型](07-pretrained-models.md)；shape 和參數量的計算見 [Shape 與參數量](05-shape-and-parameters.md#二cnn)。
 
 > 參考：[李宏毅《機器學習 2021》](https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php)（CNN）、[深度學習常用的三大模型：MLP、CNN、RNN](https://blog.csdn.net/Cchaofan/article/details/122027641)
 
@@ -222,7 +222,7 @@ flowchart LR
 ### 4. 其他
 
 - **用在影像上**：**ViT** 把影像切成 16×16 的 patch，每個 patch 當作一個 token（見 [預訓練模型](07-pretrained-models.md#vit2020)）。
-- shape 和參數量的計算見 [Shape 與參數量](05-shape-and-parameters.md#transformer-encoder)。
+- shape 和參數量的計算見 [Shape 與參數量](05-shape-and-parameters.md#四transformer)。
 
 > 參考：[李宏毅《機器學習 2021》](https://speech.ee.ntu.edu.tw/~hylee/ml/2021-spring.php)（Transformer）、[Attention Is All You Need](https://arxiv.org/abs/1706.03762)
 
